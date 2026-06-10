@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#15120C" />
+<title>HorseBid — Leilões de Cavalos de Elite, Ao Vivo</title>
+<meta name="description" content="Leilões ao vivo de cavalos de elite. Pregão ao vivo, próximo pregão e cavalos de repasse — procedência verificada, lances em tempo real." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="horsebid.css?v=3" />
+<link rel="stylesheet" href="horsebid-hub.css?v=11" />
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- TOP BAR -->
+<header class="hub-bar">
+  <a href="#" class="brand" aria-label="HorseBid">
+    <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="15" stroke="currentColor" stroke-opacity=".3"/>
+      <path d="M11 23c-1-4 .5-7 3-9 1.6-1.3 2-2.4 1.6-4.1-.2-.9.3-1.6 1.2-1.5.7.1 1 .6 1.4 1.3.5.9 1.4 1.2 2.4 1.2 1.6 0 2.4.9 2.4 2.3 0 2.2-1.6 3.2-3.4 3.6-2.2.5-3.6 1.7-4.3 3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span><b>Horse</b><span class="lt">Bid</span></span>
+  </a>
+  <a href="#" class="enter">Entrar</a>
+</header>
+
+<!-- HOME — cinematic live hero + 2 doors -->
+<main class="hub" id="home">
+  <!-- HERO: leilão ao vivo -->
+  <button class="tile hero-live" data-col="live" aria-label="Entrar no pregão ao vivo">
+    <div class="tile-media"><img src="horsebid-assets/live-quartetto.jpg" alt="Pregão ao vivo" fetchpriority="high" /></div>
+    <div class="hl-grade"></div>
+    <div class="hl-vignette"></div>
+    <div class="hl-body">
+      <span class="hl-eye"><span class="dot"></span> Ao vivo agora · Lote 07</span>
+      <h2 class="tile-title hl-title">Pregão de Outono</h2>
+      <div class="hl-stat">
+        <div class="hl-bid">
+          <span class="k">Lance atual</span>
+          <span class="amt js-bid-amt">R$ <b class="js-tile-bid tabnum">235.000</b><span class="hl-flash" id="hlFlash">+5.000</span></span>
+        </div>
+        <div class="hl-time">
+          <span class="k">Encerra em</span>
+          <span class="clk js-tile-clock tabnum">01:48</span>
+        </div>
+      </div>
+      <span class="hl-cta">Entrar no pregão <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+  </button>
+
+  <!-- DUAS PORTAS -->
+  <div class="doors">
+    <button class="tile door" data-col="next" aria-label="Próximo pregão">
+      <div class="tile-media"><img src="horsebid-assets/event-pregao.jpg" alt="Próximo pregão" /></div>
+      <div class="door-grade"></div>
+      <div class="door-body">
+        <span class="door-eye"><span class="dot up"></span> Próximo</span>
+        <h3 class="tile-title door-title">Leilão de Inverno</h3>
+        <div class="door-meta"><b class="js-cd-d">11</b>d <b class="js-cd-h">03</b>h · Itu</div>
+      </div>
+      <span class="door-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </button>
+
+    <button class="tile door" data-col="repasse" aria-label="Cavalos de repasse">
+      <div class="tile-media"><img src="horsebid-assets/hero-craque.jpg" alt="Cavalos de repasse" /></div>
+      <div class="door-grade"></div>
+      <div class="door-body">
+        <span class="door-eye"><span class="dot re"></span> Repasse</span>
+        <h3 class="tile-title door-title">Disponíveis</h3>
+        <div class="door-meta"><b>8 cavalos</b> · compra direta</div>
+      </div>
+      <span class="door-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </button>
+  </div>
+</main>
+
+<!-- COLLECTION = auction tracker · feed (mobile) / focus+rail (desktop) -->
+<section class="col" id="collection" hidden aria-label="Cavalos do leilão">
+  <div class="col-bar" id="colBar">
+    <button class="col-back" id="colBack">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Voltar
+    </button>
+    <div class="col-seg" id="colSeg"></div>
+    <div class="col-counter"><b id="colIdx">1</b>/<span id="colTotal">12</span></div>
+  </div>
+  <div class="col-stage">
+    <div class="col-feed" id="colFeed"></div>
+    <aside class="col-rail" id="colRail"></aside>
+  </div>
+</section>
+
+<!-- DETAIL VIEW (lote / cavalo) — genealogia é a protagonista -->
+<section class="dt" id="detail" hidden aria-label="Detalhe do lote">
+  <div class="dt-hero" id="dtHero">
+    <img class="dt-hero-img morph-hero" id="dtImg" src="" alt="" />
+    <div class="dt-hero-scrim"></div>
+    <button class="col-back" id="dtBack">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Voltar
+    </button>
+    <div class="dt-hero-body">
+      <div class="dt-hero-top">
+        <span class="dt-lote" id="dtLote"></span>
+        <span class="dt-sex" id="dtSex"></span>
+      </div>
+      <h1 class="morph-title" id="dtName"></h1>
+      <div class="dt-pedline" id="dtPedline"></div>
+    </div>
+  </div>
+
+  <div class="dt-panel" id="dtPanel">
+    <div class="dt-bid sect" id="dtBid"></div>
+
+    <div class="dt-block sect">
+      <h3 class="dt-h">Especificações <span>· ABCCH</span></h3>
+      <div class="dt-specs" id="dtSpecs"></div>
+    </div>
+
+    <div class="dt-block sect dt-gen">
+      <div class="dt-genhead">
+        <h3 class="dt-h">Genealogia <span>· 4 gerações</span></h3>
+        <span class="dt-swipe">arraste&nbsp;→</span>
+      </div>
+      <div class="dt-tree-scroll"><div class="dt-tree" id="dtTree"></div></div>
+      <div class="dt-bloodline" id="dtBlood"></div>
+    </div>
+
+    <div class="dt-block sect dt-proc">
+      <h3 class="dt-h">Procedência &amp; laudo</h3>
+      <div class="dt-proc-grid" id="dtProc"></div>
+    </div>
+
+    <div class="dt-block sect">
+      <h3 class="dt-h">Galeria</h3>
+      <div class="dt-gallery" id="dtGallery"></div>
+    </div>
+  </div>
+
+  <div class="dt-cta" id="dtCta"></div>
+</section>
+
+<script src="horsebid-data.js?v=3"></script>
+<script src="horsebid-hub.js?v=16"></script>
+</body>
+</html>
